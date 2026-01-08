@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เลือกด่าน - สงครามดุเดือด</title>
+    <link rel="stylesheet" href="site.css">
+</head>
+<body>
+    <div class="stage-select-container">
+        <h1 class="stage-select-title">เลือกภารกิจ</h1>
+        <div class="stage-list">
+            <a href="lobby.html?map=map1" class="btn btn-stage stage-bg-1"><span>ด่านที่ 1: แนวหน้าศัตรู</span></a>
+            <a href="lobby.html?map=map1" class="btn btn-stage stage-bg-2"><span>ด่านที่ 2: เขตเมืองร้าง</span></a>
+            <a href="lobby.html?map=map1" class="btn btn-stage stage-bg-3"><span>ด่านที่ 3: ฐานทัพศัตรู</span></a>
+            <a href="lobby.html?map=map1" class="btn btn-stage stage-bg-4"><span>ด่านที่ 4: ชายฝั่งยกพลขึ้นบก</span></a>
+            <a href="lobby.html?map=map1" class="btn btn-stage stage-bg-5"><span>ด่านที่ 5: สถานีส่งสัญญาณ</span></a>
+            <a href="lobby.html?map=map1" class="btn btn-stage stage-bg-6"><span>ด่านที่ 6: คลังเสบียง</span></a>
+            <a href="lobby.html?map=map7" class="btn btn-stage stage-bg-1"><span>ด่านที่ 7: ช่องเขามรณะ</span></a>
+        </div>
+        <div class="stage-select-footer">
+            <a href="main_menu.html" class="btn btn-secondary">กลับสู่เมนูหลัก</a>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const mode = urlParams.get('mode') || 'pve'; // Default to pve
+            document.querySelectorAll('.btn-stage').forEach(link => {
+                const mapId = new URL(link.href).searchParams.get('map'); // Keep existing map param
+                link.href = `lobby.html?mode=${mode}&map=${mapId}`;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;700&display=swap');
+
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: 'Kanit', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000; /* Reverted to solid black */
+    color: #fff;
+}
+
+.loading-background-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.loading-container {
+    text-align: center;
+    width: 80%;
+    max-width: 600px;
+    background-color: rgba(0, 0, 0, 0.5); /* Add a semi-transparent background to make text more readable */
+    padding: 20px;
+    border-radius: 15px;
+}
+
+
+
+.logo h1 {
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+    margin-bottom: 40px;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 30px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 2px solid #f39c12;
+    border-radius: 15px;
+    padding: 4px;
+    box-sizing: border-box;
+}
+
+.progress-bar {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #e5533d, #f39c12);
+    border-radius: 10px;
+    animation: loading-animation 3s ease-out forwards;
+}
+
+.loading-text {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+@keyframes loading-animation {
+    0% {
+        width: 0%;
+    }
+    100% {
+        width: 100%;
+    }
+}

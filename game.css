@@ -1,0 +1,473 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;700&display=swap');
+
+body {
+    background-color: #0a0a0a;
+    color: #e0e0e0;
+    font-family: 'Kanit', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+
+
+#game-container {
+    display: flex;
+    gap: 20px;
+    border: 2px solid #444;
+    padding: 20px;
+    background-color: #1a1a1a;
+}
+
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(15, 40px);
+    grid-template-rows: repeat(15, 40px);
+    border: 2px solid #555;
+    position: relative;
+}
+
+.grid-cell {
+    width: 40px;
+    height: 40px;
+    box-sizing: border-box;
+    border: 1px solid #333;
+    position: relative;
+}
+
+/* Terrain Styles */
+.plains {
+    background-image: url('mage_h.png'); /* Grass */
+    background-size: cover;
+    background-color: #5a8a35; /* Fallback color */
+}
+.forest {
+    background-image: url('Copy.png'); /* Trees */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: #2a5c1a; /* Fallback color */
+}
+.mountain {
+    background-image: url('Generated_Image_b0vhmrb0vhmrb0vh.png'); /* Grey rocks */
+    background-size: cover;
+    background-color: #6b4f3a; /* Fallback color */
+}
+.dirt {
+    background-image: url('mavh.png'); /* Brown dirt */
+    background-size: cover;
+    background-color: #8B4513; /* Fallback color */
+}
+.hq { background-color: transparent; }
+
+
+/* Unit Styles */
+.unit {
+    width: 80%;
+    height: 80%;
+    margin: 10%;
+    box-sizing: border-box;
+    border-radius: 4px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 10px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 2px black;
+    cursor: pointer;
+}
+
+.health-bar-container {
+    position: absolute;
+    top: -8px;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background-color: #333;
+    border-radius: 3px;
+    border: 1px solid black;
+    overflow: hidden;
+}
+
+.health-bar {
+    width: 100%;
+    height: 100%;
+    background-color: #2ecc71; /* Green for full health */
+    transition: width 0.3s ease;
+}
+
+.player1-unit { background-color: #2a6ac2; border: 2px solid #7eb1f1; }
+.player2-unit { background-color: #c22a2a; border: 2px solid #f17e7e; }
+
+/* Unit Types */
+.infantry {
+    background-image: url('9tqdp39tqd.png'); /* Infantry */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+}
+/* .infantry::after { content: 'I'; } */
+/* .tank::after { content: 'T'; } - Replaced by sprite */
+
+.unit.tank {
+    background-image: url('Gemino.png'); /* Tank */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    border: none;
+}
+
+.ai-unit.tank {
+    /* Make the AI tank red-ish */
+    filter: hue-rotate(220deg) saturate(1.5);
+}
+
+.unit.airport {
+    background-image: url('8jrhlo8jrhlo.png'); /* Airport */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    border: none;
+}
+
+.unit.airplane {
+    background-image: url('jrhlo8jrhlo.png'); /* Fighter Jet */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 15;
+    background-color: transparent; /* Ensure transparent background */
+}
+
+.unit.hq.player1-unit {
+    background-image: url('Gemini_Generated_Image_b0vhmrb0vhmrb0vh.png'); /* Blue Crystal */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: #2a6ac2; /* Fallback color */
+    border: none;
+}
+.unit.hq.player2-unit {
+    background-image: url('Gemini_Generhmrb0vhmrb0vh.png'); /* Red Monster */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: #c22a2a; /* Fallback color */
+    border: none;
+}
+
+.hq-building::after { content: 'HQ'; font-size: 14px;}
+
+
+/* UI Panel Styles */
+#ui-panel {
+    width: 250px;
+    background-color: #222;
+    padding: 15px;
+    border: 1px solid #444;
+    display: flex;
+    flex-direction: column;
+}
+
+#ui-panel h2, #ui-panel h3 {
+    margin-top: 0;
+    border-bottom: 1px solid #555;
+    padding-bottom: 10px;
+    color: #af9566;
+}
+
+#end-turn-button {
+    width: 100%;
+    padding: 15px;
+    background-color: #af6666;
+    color: white;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+#end-turn-button:hover { background-color: #c07a7a; }
+#end-turn-button:disabled { background-color: #555; cursor: not-allowed; }
+
+#build-panel button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    background-color: #5a8a35;
+    color: white;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+#build-panel button:hover {
+    background-color: #6a9b45;
+}
+
+
+#winner-info {
+    margin-top: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #ffc107;
+    text-align: center;
+}
+
+/* Overlay Styles for Movement/Attack */
+.selectable { cursor: pointer; }
+.selected { box-shadow: 0 0 10px 3px #ffc107; z-index: 20 !important; }
+.valid-move { background-color: rgba(78, 155, 231, 0.4); cursor: pointer; }
+.attack-range { background-color: rgba(231, 78, 78, 0.4); cursor: crosshair; }
+.valid-build-tile { background-color: rgba(241, 196, 15, 0.5); cursor: pointer; }
+
+/* --- Game Over Modal Styles --- */
+.hidden {
+    display: none !important;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: #1a1a1a;
+    padding: 40px;
+    border-radius: 10px;
+    border: 2px solid #555;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+    color: #fff;
+}
+
+#modal-title {
+    font-size: 3rem;
+    margin-top: 0;
+    margin-bottom: 30px;
+    color: #ffc107;
+    text-transform: uppercase;
+}
+
+.modal-actions button, .modal-actions a {
+    display: inline-block;
+    padding: 15px 30px;
+    margin: 0 10px;
+    border-radius: 8px;
+    border: none;
+    font-family: 'Kanit', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    min-width: 180px;
+}
+
+#restart-game-btn {
+    background-color: #2ecc71;
+    color: white;
+}
+#restart-game-btn:hover {
+    background-color: #27ae60;
+}
+
+#back-to-menu-btn {
+    background-color: #95a5a6;
+    color: white;
+}
+#back-to-menu-btn:hover {
+    background-color: #7f8c8d;
+}
+
+/* --- Exit Mission Styles --- */
+#exit-mission-button {
+    width: 100%;
+    padding: 10px;
+    background-color: #6c757d; /* A neutral gray */
+    color: white;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+#exit-mission-button:hover {
+    background-color: #5a6268;
+}
+
+#confirm-exit-yes {
+    background-color: #e74c3c; /* Red for destructive action */
+    color: white;
+}
+#confirm-exit-yes:hover {
+    background-color: #c0392b;
+}
+
+#confirm-exit-no {
+    background-color: #95a5a6; /* Gray for safe/cancel action */
+    color: white;
+}
+#confirm-exit-no:hover {
+    background-color: #7f8c8d;
+}
+
+.valid-hq-placement {
+    background-color: rgba(255, 215, 0, 0.6); /* Gold color */
+    cursor: pointer;
+}
+
+/* Settings Modal specific styles */
+#settings-modal .modal-content {
+    width: 400px;
+}
+
+.settings-section {
+    margin-bottom: 20px;
+    padding: 10px;
+    border: 1px solid #444;
+    border-radius: 5px;
+    background-color: #2a2a2a;
+}
+
+.settings-section h3 {
+    color: #ffc107;
+    margin-top: 0;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #555;
+    padding-bottom: 5px;
+}
+
+.settings-section p {
+    margin-bottom: 5px;
+}
+
+.settings-section .input-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.settings-section input[type="text"] {
+    flex-grow: 1;
+    padding: 8px;
+    border: 1px solid #555;
+    border-radius: 3px;
+    background-color: #333;
+    color: white;
+}
+
+.settings-section button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    background-color: #2ecc71;
+    color: white;
+}
+
+.settings-section button:hover {
+    background-color: #27ae60;
+}
+
+/* Specific button styles within modal */
+#toggle-music-btn {
+    width: 100%;
+    background-color: #3498db;
+}
+
+#toggle-music-btn:hover {
+    background-color: #2980b9;
+}
+
+#save-settings-btn {
+    background-color: #2ecc71;
+}
+#save-settings-btn:hover {
+    background-color: #27ae60;
+}
+
+#logout-btn {
+    background-color: #e74c3c;
+}
+#logout-btn:hover {
+    background-color: #c0392b;
+}
+
+#close-settings-btn {
+    background-color: #95a5a6;
+}
+#close-settings-btn:hover {
+    background-color: #7f8c8d;
+}
+
+/* For the settings button itself */
+.menu-button {
+    background-color: #555;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 14px;
+    margin-top: 10px; /* Adjust as needed */
+}
+.menu-button:hover {
+    background-color: #666;
+}
+
+
+/* Floating Sparks Effect */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.05) 0%, transparent 20%);
+    background-size: 800px 800px;
+    animation: floatingSparks 60s linear infinite;
+    z-index: -1; /* Behind game content */
+    pointer-events: none; /* Do not interfere with clicks */
+}
+
+@keyframes floatingSparks {
+    0% {
+        transform: translate(0, 0);
+        opacity: 0.8;
+    }
+    25% {
+        transform: translate(20vw, 20vh);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translate(-10vw, 50vh);
+        opacity: 0.9;
+    }
+    75% {
+        transform: translate(30vw, 70vh);
+        opacity: 0.7;
+    }
+    100% {
+        transform: translate(0, 0);
+        opacity: 0.8;
+    }
+}
+

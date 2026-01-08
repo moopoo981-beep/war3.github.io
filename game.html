@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Frontier - The Game</title>
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+    <audio id="game-music" src="efsef.mp3" autoplay loop preload="auto"></audio>
+    <div id="game-container">
+        <div id="game-board"></div>
+        <div id="ui-panel">
+            <h2>Game Info</h2>
+            <div id="turn-info">Current Turn: Player 1</div>
+            <div id="resource-info">Money: $10000</div>
+            <hr>
+            <h3>Selected Unit</h3>
+            <div id="unit-info">
+                <p>Type: None</p>
+                <p>HP: -</p>
+                <p>Attack: -</p>
+                <p>Move: -</p>
+            </div>
+            <hr>
+            <div id="action-panel">
+                <h3>Build Units</h3>
+                <div id="build-panel">
+                    <button id="buy-infantry">Buy Infantry ($500)</button>
+                    <button id="buy-tank">Buy Tank ($1500)</button>
+                    <button id="buy-airplane">Buy Airplane ($2500)</button>
+                    <button id="launch-airplane" class="hidden">Launch Airplane</button>
+                    <button id="build-airport">Build Airport ($1000)</button>
+                </div>
+                 <button id="end-turn-button">End Turn</button>
+                 <button id="exit-mission-button">ออกจากภารกิจ</button>
+            </div>
+             <div id="winner-info"></div>
+        </div>
+    </div>
+    <script src="thana.js"></script>
+
+    <script>
+        const backgroundMusic = document.getElementById('game-music');
+
+        // Load saved state from localStorage
+        const savedMutedState = localStorage.getItem('gameMusicMuted');
+        if (savedMutedState !== null) {
+            backgroundMusic.muted = (savedMutedState === 'true');
+        }
+        
+        // Attempt to play on load (might be blocked by browser)
+        backgroundMusic.play().catch(error => {
+            console.log("Autoplay was prevented. Adding click listener to play music.", error);
+            document.addEventListener('click', function playOnInteraction() {
+                backgroundMusic.play().then(() => {
+                    document.removeEventListener('click', playOnInteraction);
+                }).catch(e => {
+                    console.error("Failed to play music on interaction:", e);
+                });
+            }, { once: true });
+        });
+    </script>
+
+    <!-- Game Over Modal -->
+    <div id="game-over-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2 id="modal-title">ชัยชนะ</h2>
+            <div class="modal-actions">
+                <button id="restart-game-btn">เริ่มเกมใหม่</button>
+                <a href="main_menu.html" id="back-to-menu-btn">กลับเมนูหลัก</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exit Confirmation Modal -->
+    <div id="exit-confirm-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2>ยืนยันการออกจากภารกิจ</h2>
+            <p>คุณต้องการออกจากการทำภารกิจ ใช่หรือไม่?</p>
+            <div class="modal-actions">
+                <button id="confirm-exit-yes">ใช่</button>
+                <button id="confirm-exit-no">ไม่</button>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+</html>

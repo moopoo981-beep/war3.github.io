@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>กำลังโหลดเกม...</title>
+    <!-- Redirect to game.html after 4 seconds -->
+    <meta http-equiv="refresh" content="4;url=main_menu.html">
+    <link rel="stylesheet" href="loading.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-image: url('bb.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #000; /* Fallback color */
+        }
+    </style>
+</head>
+<body>
+    <audio id="background-music" src="The Cab - Angel With A Shotgun Coverทตสรรคทมาพรอมลกซอง ToNyGospeL.mp3" autoplay loop preload="auto"></audio>
+    <div class="loading-container">
+        <div class="logo">
+            <h1>กำลังเข้าสู่สมรภูมิ...</h1>
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar"></div>
+        </div>
+        <p class="loading-text">Loading Assets...</p>
+    </div>
+    <script>
+        const backgroundMusic = document.getElementById('background-music');
+
+        // Attempt to play on load (might be blocked by browser)
+        backgroundMusic.play().catch(error => {
+            console.log("Autoplay was prevented. Adding click listener to play music.", error);
+            // If autoplay fails, try to play on first user interaction
+            document.addEventListener('click', function playOnInteraction() {
+                backgroundMusic.play().then(() => {
+                    document.removeEventListener('click', playOnInteraction);
+                }).catch(e => {
+                    console.error("Failed to play music on interaction:", e);
+                });
+            }, { once: true }); // Only listen for the first click
+        });
+    </script>
+</body>
+</html>

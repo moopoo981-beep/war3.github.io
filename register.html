@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมัครสมาชิก - สงครามดุเดือด</title>
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <h1>สมัครสมาชิก</h1>
+        </div>
+        <div class="login-panel">
+            <form action="index.html"> <!-- On success, redirect back to login -->
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <label for="username">ชื่อผู้ใช้</label>
+                    <input type="text" id="username" name="username" placeholder="......" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <label for="password">รหัสผ่าน</label>
+                    <input type="password" id="password" name="password" placeholder="......" required>
+                </div>
+                 <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <label for="confirm-password">ยืนยันรหัสผ่าน</label>
+                    <input type="password" id="confirm-password" name="confirm-password" placeholder="......" required>
+                </div>
+                <button type="submit" class="btn btn-register">ยืนยันการสมัคร</button>
+                <a href="index.html" class="forgot-password">กลับไปหน้าเข้าสู่ระบบ</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

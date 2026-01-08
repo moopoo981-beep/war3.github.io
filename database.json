@@ -1,0 +1,49 @@
+{
+  "units": [
+    {
+      "type": "infantry",
+      "hp": 100,
+      "attack": 25,
+      "move": 3,
+      "range": 2,
+      "cost": 500,
+      "bounty": 300
+    },
+    {
+      "type": "tank",
+      "hp": 250,
+      "attack": 70,
+      "move": 4,
+      "range": 5,
+      "cost": 1500,
+      "bounty": 500
+    },
+    {
+      "type": "hq",
+      "hp": 1000,
+      "attack": 0,
+      "move": 0,
+      "range": 0,
+      "cost": 0,
+      "bounty": 0
+    },
+    {
+      "type": "airplane",
+      "hp": 150,
+      "attack": 120,
+      "move": 10,
+      "range": 1,
+      "cost": 2500,
+      "bounty": 700
+    },
+    {
+      "type": "airport",
+      "hp": 700,
+      "attack": 0,
+      "move": 0,
+      "range": 0,
+      "cost": 1000,
+      "bounty": 250
+    }
+  ]
+}

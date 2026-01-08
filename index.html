@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>War ดุเดือด - Login</title>
+    <link rel="stylesheet" href="site.css">
+    <!-- Adding Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <audio id="background-music" src="The Cab - Angel With A Shotgun Coverทตสรรคทมาพรอมลกซอง ToNyGospeL.mp3" autoplay loop preload="auto"></audio>
+    <div class="login-container">
+        <div class="logo">
+            <h1>War</h1>
+        </div>
+        <div class="login-panel">
+            <form>
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <label for="username">ชื่อผู้ใช้</label>
+                    <input type="text" id="username" name="username" placeholder="......">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <label for="password">รหัสผ่าน</label>
+                    <input type="password" id="password" name="password" placeholder="......">
+                </div>
+                <a href="loading.html" class="btn btn-login">เข้าสู่ระบบ</a>
+                <a href="register.html" class="btn btn-register">สมัครสมาชิก</a>
+                <a href="forgot_password.html" class="forgot-password">ลืมรหัสผ่าน</a>
+            </form>
+        </div>
+    </div>
+    <script>
+        const backgroundMusic = document.getElementById('background-music');
+
+        // Attempt to play on load (might be blocked by browser)
+        backgroundMusic.play().catch(error => {
+            console.log("Autoplay was prevented. Adding click listener to play music.", error);
+            // If autoplay fails, try to play on first user interaction
+            document.addEventListener('click', function playOnInteraction() {
+                backgroundMusic.play().catch(e => {
+                    console.error("Failed to play music on interaction:", e);
+                });
+            }, { once: true }); // Only listen for the first click
+        });
+    </script>
+</body>
+</html>
